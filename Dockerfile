@@ -1,11 +1,8 @@
-FROM eclipse-temurin:21-jdk
+FROM eclipse-temurin:17-jdk
 
 WORKDIR /app
+COPY UPCValidatorServer.java .
+RUN javac UPCValidatorServer.java
 
-COPY src/UPCValidatorServer.java .
-
-RUN javac --add-modules jdk.httpserver UPCValidatorServer.java
-
-EXPOSE 10000
-
-CMD ["java", "--add-modules", "jdk.httpserver", "UPCValidatorServer"]
+EXPOSE 8080
+CMD ["java", "UPCValidatorServer"]
